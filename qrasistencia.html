@@ -1,565 +1,558 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2822
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asistencia QR — Miniapp</title>
 
-\f0\fs24 \cf0 <!doctype html>\
-<html lang="es">\
-<head>\
-  <meta charset="utf-8" />\
-  <meta name="viewport" content="width=device-width, initial-scale=1" />\
-  <title>Asistencia QR \'97 Miniapp</title>\
-\
-  <!-- Esc\'e1ner QR -->\
-  <script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js"></script>\
-\
-  <style>\
-    :root\{--bg:#0b1020;--card:#121a33;--muted:#9fb0ff;--text:#eef1ff;--ok:#33d17a;--warn:#ffcc00;--bad:#ff4d4d;--line:rgba(255,255,255,.12)\}\
-    *\{box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial\}\
-    body\{margin:0;background:radial-gradient(1200px 800px at 20% 10%, #1a2a6a33, transparent),radial-gradient(1000px 700px at 80% 20%, #b21f1f22, transparent),radial-gradient(900px 600px at 50% 80%, #fdbb2d22, transparent),var(--bg);color:var(--text)\}\
-    header\{padding:18px 16px 10px;position:sticky;top:0;background:linear-gradient(to bottom, rgba(11,16,32,.92), rgba(11,16,32,.55), transparent);backdrop-filter:blur(10px);z-index:5\}\
-    .wrap\{max-width:980px;margin:0 auto;padding:0 14px 28px\}\
-    .title\{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap\}\
-    h1\{margin:0;font-size:18px;font-weight:750;letter-spacing:.2px\}\
-    .pill\{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px\}\
-    .grid\{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px\}\
-    @media (max-width:920px)\{.grid\{grid-template-columns:1fr;\}\}\
-    .card\{background:linear-gradient(180deg, rgba(18,26,51,.92), rgba(18,26,51,.78));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)\}\
-    .row\{display:flex;gap:10px;flex-wrap:wrap;align-items:center\}\
-    label\{font-size:12px;color:var(--muted)\}\
-    input,select,textarea\{width:100%;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none\}\
-    input:focus,select:focus,textarea:focus\{border-color:rgba(159,176,255,.6)\}\
-    .btn\{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:10px 12px;border-radius:12px;font-weight:650;cursor:pointer;transition:.15s transform,.15s background\}\
-    .btn:hover\{background:rgba(255,255,255,.09)\}\
-    .btn:active\{transform:translateY(1px)\}\
-    .btn.primary\{background:rgba(159,176,255,.18);border-color:rgba(159,176,255,.35)\}\
-    .btn.ok\{background:rgba(51,209,122,.16);border-color:rgba(51,209,122,.34)\}\
-    .btn.bad\{background:rgba(255,77,77,.14);border-color:rgba(255,77,77,.32)\}\
-    .btn.small\{padding:8px 10px;font-size:12px\}\
-    .muted\{color:var(--muted);font-size:12px;line-height:1.35\}\
-    .kpis\{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px\}\
-    @media (max-width:520px)\{.kpis\{grid-template-columns:1fr;\}\}\
-    .kpi\{padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)\}\
-    .kpi .n\{font-size:20px;font-weight:800;margin-top:3px\}\
-    .kpi .t\{font-size:12px;color:var(--muted)\}\
-    #reader\{width:100%;min-height:260px;border-radius:16px;overflow:hidden;border:1px dashed rgba(159,176,255,.35);background:rgba(0,0,0,.18)\}\
-    .list\{margin-top:10px;border-top:1px solid var(--line)\}\
-    .item\{display:grid;grid-template-columns:1.2fr .8fr .6fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center\}\
-    @media (max-width:680px)\{.item\{grid-template-columns:1fr;\}\}\
-    .tag\{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)\}\
-    .dot\{width:8px;height:8px;border-radius:50%\}\
-    .toast\{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(18,26,51,.92);border:1px solid var(--line);padding:10px 12px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;z-index:20;max-width:min(520px, calc(100vw - 24px))\}\
-    .toast strong\{display:block;font-size:13px\}\
-    .toast span\{display:block;font-size:12px;color:var(--muted);margin-top:2px;word-break:break-word\}\
-    .hr\{height:1px;background:var(--line);margin:12px 0\}\
-    .mono\{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace\}\
-  </style>\
-</head>\
-\
-<body>\
-<header>\
-  <div class="wrap">\
-    <div class="title">\
-      <h1>\uc0\u9989  Asistencia por QR \'97 miniapp</h1>\
-      <div class="pill"><span class="dot" style="background:var(--ok)"></span><span>QR: EVENTO;DNI;NOMBRE \'b7 Guarda local</span></div>\
-    </div>\
-    <div class="muted">Escanea QRs y registra entrada con hora. Exporta CSV o comparte el listado desde el m\'f3vil.</div>\
-  </div>\
-</header>\
-\
-<main class="wrap">\
-  <div class="grid">\
-    <section class="card">\
-      <div class="row" style="justify-content:space-between">\
-        <div style="flex:1;min-width:220px">\
-          <label>Evento (modo de trabajo)</label>\
-          <div class="row">\
-            <select id="eventSelect" aria-label="Evento" style="flex:1;min-width:220px"></select>\
-            <button class="btn small" id="newEventBtn">+ Nuevo</button>\
-          </div>\
-        </div>\
-        <div style="min-width:220px;flex:1">\
-          <label>Formato QR</label>\
-          <select id="qrMode">\
-            <option value="event_dni_name" selected>EVENTO;DNI;NOMBRE (recomendado)</option>\
-            <option value="plain">Texto simple</option>\
-            <option value="json">JSON</option>\
-            <option value="url">URL con par\'e1metros</option>\
-          </select>\
-        </div>\
-      </div>\
-\
-      <div class="kpis">\
-        <div class="kpi"><div class="t">Asistentes registrados</div><div class="n" id="kpiCount">0</div></div>\
-        <div class="kpi"><div class="t">\'daltimo escaneo</div><div class="n" id="kpiLast">\'97</div></div>\
-        <div class="kpi"><div class="t">Duplicados evitados</div><div class="n" id="kpiDup">0</div></div>\
-      </div>\
-\
-      <div class="hr"></div>\
-\
-      <div class="row">\
-        <button class="btn primary" id="startBtn">\uc0\u55357 \u56567  Empezar a escanear</button>\
-        <button class="btn" id="stopBtn" disabled>\uc0\u9209 \u65039  Parar</button>\
-        <button class="btn" id="torchBtn" disabled>\uc0\u55357 \u56614  Linterna</button>\
-        <button class="btn" id="switchBtn" disabled>\uc0\u55357 \u56577  Cambiar c\'e1mara</button>\
-        <span class="tag"><span class="dot" id="statusDot" style="background:var(--warn)"></span><span id="statusText">Listo</span></span>\
-      </div>\
-\
-      <div style="margin-top:12px" id="reader"></div>\
-\
-      <div class="muted" style="margin-top:10px">\
-        \uc0\u55357 \u56481  Este lector espera QRs tipo <span class="mono">EVENTO;DNI;NOMBRE</span> (ej. <span class="mono">Patr\'f3n FCS 2026;12345678Z;Ana P\'e9rez</span>).\
-      </div>\
-    </section>\
-\
-    <aside class="card">\
-      <div class="row" style="justify-content:space-between;align-items:flex-end">\
-        <div style="flex:1;min-width:240px">\
-          <label>Buscar en lista</label>\
-          <input id="search" placeholder="DNI, nombre, evento\'85" />\
-        </div>\
-        <div class="row">\
-          <button class="btn ok" id="exportBtn">\uc0\u11015 \u65039  CSV</button>\
-          <button class="btn" id="shareBtn">\uc0\u55357 \u56548  Compartir</button>\
-          <button class="btn bad" id="clearBtn">\uc0\u55357 \u56785 \u65039  Vaciar</button>\
-        </div>\
-      </div>\
-\
-      <div class="list" id="list"></div>\
-\
-      <div class="muted" style="margin-top:10px">\
-        Registros guardados en este dispositivo (local). Para centralizar en Sheets, habr\'eda que conectarlo a un endpoint.\
-      </div>\
-    </aside>\
-  </div>\
-\
-  <div class="card" style="margin-top:12px">\
-    <label>Generador r\'e1pido de QR (para pruebas)</label>\
-    <div class="row">\
-      <input id="qrInput" value="Patr\'f3n FCS 2026;12345678Z;Ana P\'e9rez L\'f3pez" />\
-      <button class="btn" id="genQrBtn">Generar</button>\
-    </div>\
-    <div class="row" style="margin-top:10px;align-items:flex-start">\
-      <div class="muted" style="flex:1">\
-        Pega el contenido que ir\'e1 dentro del QR y genera una imagen para imprimir/mostrar.\
-      </div>\
-      <img id="qrPreview" alt="QR" style="width:140px;height:140px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)" />\
-    </div>\
-  </div>\
-</main>\
-\
-<div class="toast" id="toast"><strong id="toastTitle"></strong><span id="toastBody"></span></div>\
-\
-<script>\
-  const STORAGE_KEY = 'qr_attendance_v2_event_dni_name';\
-\
-  const els = \{\
-    eventSelect: document.getElementById('eventSelect'),\
-    newEventBtn: document.getElementById('newEventBtn'),\
-    qrMode: document.getElementById('qrMode'),\
-    startBtn: document.getElementById('startBtn'),\
-    stopBtn: document.getElementById('stopBtn'),\
-    torchBtn: document.getElementById('torchBtn'),\
-    switchBtn: document.getElementById('switchBtn'),\
-    statusDot: document.getElementById('statusDot'),\
-    statusText: document.getElementById('statusText'),\
-    list: document.getElementById('list'),\
-    search: document.getElementById('search'),\
-    exportBtn: document.getElementById('exportBtn'),\
-    shareBtn: document.getElementById('shareBtn'),\
-    clearBtn: document.getElementById('clearBtn'),\
-    kpiCount: document.getElementById('kpiCount'),\
-    kpiLast: document.getElementById('kpiLast'),\
-    kpiDup: document.getElementById('kpiDup'),\
-    qrInput: document.getElementById('qrInput'),\
-    genQrBtn: document.getElementById('genQrBtn'),\
-    qrPreview: document.getElementById('qrPreview'),\
-    toast: document.getElementById('toast'),\
-    toastTitle: document.getElementById('toastTitle'),\
-    toastBody: document.getElementById('toastBody'),\
-  \};\
-\
-  const nowISO = () => new Date().toISOString();\
-  const pad2 = n => String(n).padStart(2,'0');\
-  const fmt = iso => \{\
-    const d = new Date(iso);\
-    return `$\{pad2(d.getDate())\}/$\{pad2(d.getMonth()+1)\} $\{pad2(d.getHours())\}:$\{pad2(d.getMinutes())\}:$\{pad2(d.getSeconds())\}`;\
-  \};\
-\
-  function loadAll()\{\
-    try\{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '\{\}'); \}\
-    catch\{ return \{\}; \}\
-  \}\
-  function saveAll(obj)\{ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); \}\
-\
-  function ensureDefaults()\{\
-    const all = loadAll();\
-    if(!all.events) all.events = \{\};\
-    if(!all.meta) all.meta = \{dup:0,last:null,activeEvent:null\};\
-\
-    const names = Object.keys(all.events);\
-    if(names.length === 0)\{\
-      const d = new Date();\
-      const name = `Evento $\{d.getFullYear()\}-$\{pad2(d.getMonth()+1)\}-$\{pad2(d.getDate())\}`;\
-      all.events[name] = [];\
-      all.meta.activeEvent = name;\
-    \}\
-    if(!all.meta.activeEvent || !all.events[all.meta.activeEvent])\{\
-      all.meta.activeEvent = Object.keys(all.events)[0];\
-    \}\
-    saveAll(all);\
-    return all;\
-  \}\
-\
-  function setStatus(kind, text)\{\
-    const color = kind==='ok' ? 'var(--ok)' : kind==='bad' ? 'var(--bad)' : 'var(--warn)';\
-    els.statusDot.style.background = color;\
-    els.statusText.textContent = text;\
-  \}\
-\
-  let toastTimer = null;\
-  function toast(title, body)\{\
-    els.toastTitle.textContent = title;\
-    els.toastBody.textContent = body;\
-    els.toast.style.display = 'block';\
-    clearTimeout(toastTimer);\
-    toastTimer = setTimeout(()=>els.toast.style.display='none', 2200);\
-  \}\
-\
-  function parseQr(raw, mode)\{\
-    const txt = String(raw || '').trim();\
-    const detect = mode === 'auto';\
-\
-    // URL con par\'e1metros\
-    if(mode==='url' || (detect && /^https?:\\/\\//i.test(txt)))\{\
-      try\{\
-        const u = new URL(txt);\
-        const id = u.searchParams.get('id') || u.searchParams.get('dni') || u.searchParams.get('email') || '';\
-        const name = u.searchParams.get('name') || u.searchParams.get('nombre') || '';\
-        const event = u.searchParams.get('event') || u.searchParams.get('evento') || '';\
-        const key = (event + '|' + id).toLowerCase() || txt.toLowerCase();\
-        return \{ key, event, dni:id, name, raw: txt, extra: Object.fromEntries(u.searchParams.entries()) \};\
-      \}catch\{\}\
-    \}\
-\
-    // JSON\
-    if(mode==='json' || (detect && (txt.startsWith('\{') && txt.endsWith('\}'))))\{\
-      try\{\
-        const o = JSON.parse(txt);\
-        const dni = (o.dni || o.id || o.uid || o.email || '').toString().trim().toUpperCase();\
-        const name = (o.name || o.nombre || '').toString().trim();\
-        const event = (o.event || o.evento || '').toString().trim();\
-        const key = (event + '|' + dni).toLowerCase() || txt.toLowerCase();\
-        return \{ key, event, dni, name, raw: txt, extra: o \};\
-      \}catch\{\}\
-    \}\
-\
-    // \uc0\u9989  EVENTO;DNI;NOMBRE\
-    if(mode==='event_dni_name' || detect)\{\
-      const parts = txt.split(/\\s*[;|,]\\s*/);\
-      if(parts.length >= 3)\{\
-        const event = parts[0].trim();\
-        const dni = parts[1].trim().toUpperCase();\
-        const name = parts.slice(2).join(' ').trim();\
-        const key = (event + '|' + dni).toLowerCase();\
-        return \{ key, event, dni, name, raw: txt, extra: \{\} \};\
-      \}\
-    \}\
-\
-    // Texto simple\
-    const key = txt.toLowerCase();\
-    return \{ key, event:'', dni: txt.toUpperCase(), name:'', raw: txt, extra:\{\} \};\
-  \}\
-\
-  function getActive()\{\
-    const all = ensureDefaults();\
-    return \{ all, eventName: all.meta.activeEvent, records: all.events[all.meta.activeEvent] || [] \};\
-  \}\
-\
-  function escapeHtml(s)\{\
-    return String(s ?? '').replace(/[&<>"']/g, c => (\{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'\}[c]));\
-  \}\
-\
-  function render()\{\
-    const \{ all, eventName, records \} = getActive();\
-\
-    els.eventSelect.innerHTML = '';\
-    Object.keys(all.events).forEach(name => \{\
-      const opt = document.createElement('option');\
-      opt.value = name;\
-      opt.textContent = name;\
-      if(name === eventName) opt.selected = true;\
-      els.eventSelect.appendChild(opt);\
-    \});\
-\
-    els.kpiCount.textContent = records.length;\
-    els.kpiDup.textContent = all.meta.dup || 0;\
-    els.kpiLast.textContent = all.meta.last ? fmt(all.meta.last) : '\'97';\
-\
-    const q = (els.search.value || '').trim().toLowerCase();\
-    const filtered = q\
-      ? records.filter(r => (r.dni+' '+r.name+' '+r.event+' '+r.raw).toLowerCase().includes(q))\
-      : records;\
-\
-    els.list.innerHTML = '';\
-    if(filtered.length === 0)\{\
-      const empty = document.createElement('div');\
-      empty.className = 'muted';\
-      empty.style.padding = '12px 0';\
-      empty.textContent = 'No hay registros (o el filtro no coincide).';\
-      els.list.appendChild(empty);\
-      return;\
-    \}\
-\
-    filtered.slice().sort((a,b)=> b.time.localeCompare(a.time)).forEach(r => \{\
-      const div = document.createElement('div');\
-      div.className = 'item';\
-      div.innerHTML = `\
-        <div>\
-          <strong>$\{escapeHtml(r.name || '(sin nombre)')\}</strong>\
-          <div class="muted mono">$\{escapeHtml(r.dni || '')\}</div>\
-          <div class="muted">$\{escapeHtml(r.event || '')\}</div>\
-        </div>\
-        <div>\
-          <span class="tag"><span class="dot" style="background:var(--ok)"></span>Entrada</span>\
-          <div class="muted">$\{fmt(r.time)\}</div>\
-        </div>\
-        <div class="row" style="justify-content:flex-end">\
-          <button class="btn small" data-copy="$\{encodeURIComponent(r.raw)\}">Copiar QR</button>\
-          <button class="btn small bad" data-del="$\{encodeURIComponent(r.key)\}">Borrar</button>\
-        </div>\
-      `;\
-      els.list.appendChild(div);\
-    \});\
-  \}\
-\
-  function addRecord(parsed)\{\
-    const \{ all, eventName, records \} = getActive();\
-    const exists = records.some(r => r.key === parsed.key);\
-    if(exists)\{\
-      all.meta.dup = (all.meta.dup || 0) + 1;\
-      saveAll(all);\
-      if(navigator.vibrate) navigator.vibrate([30,30,30]);\
-      toast('Ya registrado', `$\{parsed.dni || ''\} \'b7 $\{parsed.name || parsed.raw\}`);\
-      render();\
-      return false;\
-    \}\
-\
-    const rec = \{\
-      key: parsed.key,\
-      dni: parsed.dni || '',\
-      name: parsed.name || '',\
-      event: parsed.event || '',\
-      raw: parsed.raw,\
-      time: nowISO(),\
-      extra: parsed.extra || \{\},\
-    \};\
-\
-    all.events[eventName] = [...records, rec];\
-    all.meta.last = rec.time;\
-    saveAll(all);\
-\
-    if(navigator.vibrate) navigator.vibrate([60]);\
-    toast('Registrado \uc0\u9989 ', `$\{rec.dni\} \'b7 $\{rec.name\} \'b7 $\{fmt(rec.time)\}`);\
-    render();\
-    return true;\
-  \}\
-\
-  function deleteRecord(key)\{\
-    const \{ all, eventName, records \} = getActive();\
-    all.events[eventName] = records.filter(r => r.key !== key);\
-    saveAll(all);\
-    render();\
-  \}\
-\
-  function clearEvent()\{\
-    const \{ all, eventName \} = getActive();\
-    all.events[eventName] = [];\
-    saveAll(all);\
-    render();\
-  \}\
-\
-  function csvCell(v)\{\
-    const s = String(v ?? '');\
-    if(/[",\\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';\
-    return s;\
-  \}\
-  function sanitize(s)\{\
-    return String(s).toLowerCase().replace(/[^a-z0-9\'e1\'e9\'ed\'f3\'fa\'fc\'f1]+/gi,'_').replace(/^_+|_+$/g,'');\
-  \}\
-\
-  function exportCSV()\{\
-    const \{ eventName, records \} = getActive();\
-    const header = ['event_workmode','dni','name','event_in_qr','time','raw'];\
-    const rows = records\
-      .slice()\
-      .sort((a,b)=> a.time.localeCompare(b.time))\
-      .map(r => [eventName, r.dni, r.name, r.event, r.time, r.raw].map(csvCell));\
-    const csv = [header.join(','), ...rows.map(r=>r.join(','))].join('\\n');\
-    const blob = new Blob([csv], \{type:'text/csv;charset=utf-8'\});\
-    const url = URL.createObjectURL(blob);\
-    const a = document.createElement('a');\
-    a.href = url;\
-    a.download = `asistencia_$\{sanitize(eventName)\}.csv`;\
-    a.click();\
-    URL.revokeObjectURL(url);\
-  \}\
-\
-  async function shareList()\{\
-    const \{ eventName, records \} = getActive();\
-    const lines = records\
-      .slice()\
-      .sort((a,b)=> b.time.localeCompare(a.time))\
-      .map(r => `- $\{r.name || '(sin nombre)'\} ($\{r.dni || '\'97'\}) \'b7 $\{r.event || ''\} \'b7 $\{fmt(r.time)\}`);\
-    const text = `Asistencia \'97 $\{eventName\}\\nTotal: $\{records.length\}\\n\\n$\{lines.join('\\n')\}`;\
-\
-    if(navigator.share)\{\
-      try\{ await navigator.share(\{ title:`Asistencia \'97 $\{eventName\}`, text \}); \}catch\{\}\
-    \}else\{\
-      await navigator.clipboard.writeText(text);\
-      toast('Copiado al portapapeles', 'Tu navegador no soporta compartir.');\
-    \}\
-  \}\
-\
-  function genQrPreview()\{\
-    const v = els.qrInput.value.trim();\
-    els.qrPreview.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=$\{encodeURIComponent(v)\}`;\
-  \}\
-\
-  // Scanner\
-  let html5Qr = null;\
-  let currentCameraId = null;\
-  let cameras = [];\
-  let torchOn = false;\
-\
-  async function startScan()\{\
-    setStatus('warn','Solicitando c\'e1mara\'85');\
-    if(!html5Qr) html5Qr = new Html5Qrcode('reader');\
-\
-    try\{\
-      cameras = await Html5Qrcode.getCameras();\
-      if(!cameras || cameras.length === 0) throw new Error('No se detectaron c\'e1maras');\
-      if(!currentCameraId) currentCameraId = cameras[0].id;\
-\
-      await html5Qr.start(\
-        \{ deviceId: \{ exact: currentCameraId \} \},\
-        \{ fps: 10, qrbox: \{ width: 260, height: 260 \}, aspectRatio: 1.0, disableFlip: false \},\
-        (decodedText) => \{\
-          const parsed = parseQr(decodedText, els.qrMode.value);\
-          const added = addRecord(parsed);\
-          if(added) setStatus('ok','Escaneando\'85');\
-        \},\
-        () => \{\}\
-      );\
-\
-      els.startBtn.disabled = true;\
-      els.stopBtn.disabled = false;\
-      els.switchBtn.disabled = cameras.length < 2;\
-      els.torchBtn.disabled = false;\
-\
-      setStatus('ok','Escaneando\'85');\
-    \}catch(e)\{\
-      console.error(e);\
-      setStatus('bad','No se pudo iniciar');\
-      toast('Error c\'e1mara', String(e.message || e));\
-    \}\
-  \}\
-\
-  async function stopScan()\{\
-    if(!html5Qr) return;\
-    try\{\
-      await html5Qr.stop();\
-      await html5Qr.clear();\
-    \}catch\{\}\
-    els.startBtn.disabled = false;\
-    els.stopBtn.disabled = true;\
-    els.switchBtn.disabled = true;\
-    els.torchBtn.disabled = true;\
-    setStatus('warn','Listo');\
-  \}\
-\
-  async function switchCamera()\{\
-    if(!cameras || cameras.length < 2) return;\
-    const idx = cameras.findIndex(c => c.id === currentCameraId);\
-    const next = cameras[(idx+1) % cameras.length];\
-    currentCameraId = next.id;\
-    await stopScan();\
-    await startScan();\
-  \}\
-\
-  async function toggleTorch()\{\
-    if(!html5Qr) return;\
-    try\{\
-      const track = html5Qr.getRunningTrack?.();\
-      if(!track) throw new Error('Linterna no disponible');\
-      const capabilities = track.getCapabilities ? track.getCapabilities() : \{\};\
-      if(!capabilities.torch) throw new Error('Tu c\'e1mara no soporta linterna');\
-      torchOn = !torchOn;\
-      await track.applyConstraints(\{ advanced: [\{ torch: torchOn \}] \});\
-      toast('Linterna', torchOn ? 'Encendida' : 'Apagada');\
-    \}catch(e)\{\
-      toast('Linterna', String(e.message || e));\
-    \}\
-  \}\
-\
-  // Events\
-  function createEvent()\{\
-    const name = prompt('Nombre del evento (modo de trabajo local). Ej: Patr\'f3n FCS 2026 \'b7 Turno Ma\'f1ana');\
-    if(!name) return;\
-    const all = ensureDefaults();\
-    if(all.events[name])\{ toast('Ya existe', name); return; \}\
-    all.events[name] = [];\
-    all.meta.activeEvent = name;\
-    saveAll(all);\
-    render();\
-  \}\
-\
-  function setActiveEvent(name)\{\
-    const all = ensureDefaults();\
-    all.meta.activeEvent = name;\
-    saveAll(all);\
-    render();\
-  \}\
-\
-  // Bindings\
-  els.newEventBtn.addEventListener('click', createEvent);\
-  els.eventSelect.addEventListener('change', e => setActiveEvent(e.target.value));\
-  els.search.addEventListener('input', render);\
-  els.exportBtn.addEventListener('click', exportCSV);\
-  els.shareBtn.addEventListener('click', shareList);\
-  els.clearBtn.addEventListener('click', () => \{\
-    const \{ eventName, records \} = getActive();\
-    if(records.length === 0) return;\
-    if(confirm(`\'bfVaciar registros del evento "$\{eventName\}"?`)) clearEvent();\
-  \});\
-\
-  els.startBtn.addEventListener('click', startScan);\
-  els.stopBtn.addEventListener('click', stopScan);\
-  els.switchBtn.addEventListener('click', switchCamera);\
-  els.torchBtn.addEventListener('click', toggleTorch);\
-\
-  els.list.addEventListener('click', async (e) => \{\
-    const btn = e.target.closest('button');\
-    if(!btn) return;\
-    if(btn.dataset.copy)\{\
-      const raw = decodeURIComponent(btn.dataset.copy);\
-      await navigator.clipboard.writeText(raw);\
-      toast('Copiado', raw);\
-    \}\
-    if(btn.dataset.del)\{\
-      const key = decodeURIComponent(btn.dataset.del);\
-      deleteRecord(key);\
-      toast('Borrado', key);\
-    \}\
-  \});\
-\
-  els.genQrBtn.addEventListener('click', genQrPreview);\
-  genQrPreview();\
-\
-  ensureDefaults();\
-  render();\
-</script>\
-</body>\
-</html>}
+  <!-- Escáner QR -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js"></script>
+
+  <style>
+    :root{--bg:#0b1020;--card:#121a33;--muted:#9fb0ff;--text:#eef1ff;--ok:#33d17a;--warn:#ffcc00;--bad:#ff4d4d;--line:rgba(255,255,255,.12)}
+    *{box-sizing:border-box;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    body{margin:0;background:radial-gradient(1200px 800px at 20% 10%, #1a2a6a33, transparent),radial-gradient(1000px 700px at 80% 20%, #b21f1f22, transparent),radial-gradient(900px 600px at 50% 80%, #fdbb2d22, transparent),var(--bg);color:var(--text)}
+    header{padding:18px 16px 10px;position:sticky;top:0;background:linear-gradient(to bottom, rgba(11,16,32,.92), rgba(11,16,32,.55), transparent);backdrop-filter:blur(10px);z-index:5}
+    .wrap{max-width:980px;margin:0 auto;padding:0 14px 28px}
+    .title{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:18px;font-weight:750;letter-spacing:.2px}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}
+    @media (max-width:920px){.grid{grid-template-columns:1fr;}}
+    .card{background:linear-gradient(180deg, rgba(18,26,51,.92), rgba(18,26,51,.78));border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    label{font-size:12px;color:var(--muted)}
+    input,select,textarea{width:100%;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:rgba(159,176,255,.6)}
+    .btn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:10px 12px;border-radius:12px;font-weight:650;cursor:pointer;transition:.15s transform,.15s background}
+    .btn:hover{background:rgba(255,255,255,.09)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:rgba(159,176,255,.18);border-color:rgba(159,176,255,.35)}
+    .btn.ok{background:rgba(51,209,122,.16);border-color:rgba(51,209,122,.34)}
+    .btn.bad{background:rgba(255,77,77,.14);border-color:rgba(255,77,77,.32)}
+    .btn.small{padding:8px 10px;font-size:12px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.35}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+    @media (max-width:520px){.kpis{grid-template-columns:1fr;}}
+    .kpi{padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+    .kpi .n{font-size:20px;font-weight:800;margin-top:3px}
+    .kpi .t{font-size:12px;color:var(--muted)}
+    #reader{width:100%;min-height:260px;border-radius:16px;overflow:hidden;border:1px dashed rgba(159,176,255,.35);background:rgba(0,0,0,.18)}
+    .list{margin-top:10px;border-top:1px solid var(--line)}
+    .item{display:grid;grid-template-columns:1.2fr .8fr .6fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+    @media (max-width:680px){.item{grid-template-columns:1fr;}}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .dot{width:8px;height:8px;border-radius:50%}
+    .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(18,26,51,.92);border:1px solid var(--line);padding:10px 12px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:none;z-index:20;max-width:min(520px, calc(100vw - 24px))}
+    .toast strong{display:block;font-size:13px}
+    .toast span{display:block;font-size:12px;color:var(--muted);margin-top:2px;word-break:break-word}
+    .hr{height:1px;background:var(--line);margin:12px 0}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="title">
+      <h1>✅ Asistencia por QR — miniapp</h1>
+      <div class="pill"><span class="dot" style="background:var(--ok)"></span><span>QR: EVENTO;DNI;NOMBRE · Guarda local</span></div>
+    </div>
+    <div class="muted">Escanea QRs y registra entrada con hora. Exporta CSV o comparte el listado desde el móvil.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <div style="flex:1;min-width:220px">
+          <label>Evento (modo de trabajo)</label>
+          <div class="row">
+            <select id="eventSelect" aria-label="Evento" style="flex:1;min-width:220px"></select>
+            <button class="btn small" id="newEventBtn">+ Nuevo</button>
+          </div>
+        </div>
+        <div style="min-width:220px;flex:1">
+          <label>Formato QR</label>
+          <select id="qrMode">
+            <option value="event_dni_name" selected>EVENTO;DNI;NOMBRE (recomendado)</option>
+            <option value="plain">Texto simple</option>
+            <option value="json">JSON</option>
+            <option value="url">URL con parámetros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="t">Asistentes registrados</div><div class="n" id="kpiCount">0</div></div>
+        <div class="kpi"><div class="t">Último escaneo</div><div class="n" id="kpiLast">—</div></div>
+        <div class="kpi"><div class="t">Duplicados evitados</div><div class="n" id="kpiDup">0</div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="row">
+        <button class="btn primary" id="startBtn">📷 Empezar a escanear</button>
+        <button class="btn" id="stopBtn" disabled>⏹️ Parar</button>
+        <button class="btn" id="torchBtn" disabled>🔦 Linterna</button>
+        <button class="btn" id="switchBtn" disabled>🔁 Cambiar cámara</button>
+        <span class="tag"><span class="dot" id="statusDot" style="background:var(--warn)"></span><span id="statusText">Listo</span></span>
+      </div>
+
+      <div style="margin-top:12px" id="reader"></div>
+
+      <div class="muted" style="margin-top:10px">
+        💡 Este lector espera QRs tipo <span class="mono">EVENTO;DNI;NOMBRE</span> (ej. <span class="mono">Patrón FCS 2026;12345678Z;Ana Pérez</span>).
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div style="flex:1;min-width:240px">
+          <label>Buscar en lista</label>
+          <input id="search" placeholder="DNI, nombre, evento…" />
+        </div>
+        <div class="row">
+          <button class="btn ok" id="exportBtn">⬇️ CSV</button>
+          <button class="btn" id="shareBtn">📤 Compartir</button>
+          <button class="btn bad" id="clearBtn">🗑️ Vaciar</button>
+        </div>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <div class="muted" style="margin-top:10px">
+        Registros guardados en este dispositivo (local). Para centralizar en Sheets, habría que conectarlo a un endpoint.
+      </div>
+    </aside>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <label>Generador rápido de QR (para pruebas)</label>
+    <div class="row">
+      <input id="qrInput" value="Patrón FCS 2026;12345678Z;Ana Pérez López" />
+      <button class="btn" id="genQrBtn">Generar</button>
+    </div>
+    <div class="row" style="margin-top:10px;align-items:flex-start">
+      <div class="muted" style="flex:1">
+        Pega el contenido que irá dentro del QR y genera una imagen para imprimir/mostrar.
+      </div>
+      <img id="qrPreview" alt="QR" style="width:140px;height:140px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)" />
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"><strong id="toastTitle"></strong><span id="toastBody"></span></div>
+
+<script>
+  const STORAGE_KEY = 'qr_attendance_v2_event_dni_name';
+
+  const els = {
+    eventSelect: document.getElementById('eventSelect'),
+    newEventBtn: document.getElementById('newEventBtn'),
+    qrMode: document.getElementById('qrMode'),
+    startBtn: document.getElementById('startBtn'),
+    stopBtn: document.getElementById('stopBtn'),
+    torchBtn: document.getElementById('torchBtn'),
+    switchBtn: document.getElementById('switchBtn'),
+    statusDot: document.getElementById('statusDot'),
+    statusText: document.getElementById('statusText'),
+    list: document.getElementById('list'),
+    search: document.getElementById('search'),
+    exportBtn: document.getElementById('exportBtn'),
+    shareBtn: document.getElementById('shareBtn'),
+    clearBtn: document.getElementById('clearBtn'),
+    kpiCount: document.getElementById('kpiCount'),
+    kpiLast: document.getElementById('kpiLast'),
+    kpiDup: document.getElementById('kpiDup'),
+    qrInput: document.getElementById('qrInput'),
+    genQrBtn: document.getElementById('genQrBtn'),
+    qrPreview: document.getElementById('qrPreview'),
+    toast: document.getElementById('toast'),
+    toastTitle: document.getElementById('toastTitle'),
+    toastBody: document.getElementById('toastBody'),
+  };
+
+  const nowISO = () => new Date().toISOString();
+  const pad2 = n => String(n).padStart(2,'0');
+  const fmt = iso => {
+    const d = new Date(iso);
+    return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  };
+
+  function loadAll(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch{ return {}; }
+  }
+  function saveAll(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+  function ensureDefaults(){
+    const all = loadAll();
+    if(!all.events) all.events = {};
+    if(!all.meta) all.meta = {dup:0,last:null,activeEvent:null};
+
+    const names = Object.keys(all.events);
+    if(names.length === 0){
+      const d = new Date();
+      const name = `Evento ${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+      all.events[name] = [];
+      all.meta.activeEvent = name;
+    }
+    if(!all.meta.activeEvent || !all.events[all.meta.activeEvent]){
+      all.meta.activeEvent = Object.keys(all.events)[0];
+    }
+    saveAll(all);
+    return all;
+  }
+
+  function setStatus(kind, text){
+    const color = kind==='ok' ? 'var(--ok)' : kind==='bad' ? 'var(--bad)' : 'var(--warn)';
+    els.statusDot.style.background = color;
+    els.statusText.textContent = text;
+  }
+
+  let toastTimer = null;
+  function toast(title, body){
+    els.toastTitle.textContent = title;
+    els.toastBody.textContent = body;
+    els.toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>els.toast.style.display='none', 2200);
+  }
+
+  function parseQr(raw, mode){
+    const txt = String(raw || '').trim();
+    const detect = mode === 'auto';
+
+    // URL con parámetros
+    if(mode==='url' || (detect && /^https?:\/\//i.test(txt))){
+      try{
+        const u = new URL(txt);
+        const id = u.searchParams.get('id') || u.searchParams.get('dni') || u.searchParams.get('email') || '';
+        const name = u.searchParams.get('name') || u.searchParams.get('nombre') || '';
+        const event = u.searchParams.get('event') || u.searchParams.get('evento') || '';
+        const key = (event + '|' + id).toLowerCase() || txt.toLowerCase();
+        return { key, event, dni:id, name, raw: txt, extra: Object.fromEntries(u.searchParams.entries()) };
+      }catch{}
+    }
+
+    // JSON
+    if(mode==='json' || (detect && (txt.startsWith('{') && txt.endsWith('}')))){
+      try{
+        const o = JSON.parse(txt);
+        const dni = (o.dni || o.id || o.uid || o.email || '').toString().trim().toUpperCase();
+        const name = (o.name || o.nombre || '').toString().trim();
+        const event = (o.event || o.evento || '').toString().trim();
+        const key = (event + '|' + dni).toLowerCase() || txt.toLowerCase();
+        return { key, event, dni, name, raw: txt, extra: o };
+      }catch{}
+    }
+
+    // ✅ EVENTO;DNI;NOMBRE
+    if(mode==='event_dni_name' || detect){
+      const parts = txt.split(/\s*[;|,]\s*/);
+      if(parts.length >= 3){
+        const event = parts[0].trim();
+        const dni = parts[1].trim().toUpperCase();
+        const name = parts.slice(2).join(' ').trim();
+        const key = (event + '|' + dni).toLowerCase();
+        return { key, event, dni, name, raw: txt, extra: {} };
+      }
+    }
+
+    // Texto simple
+    const key = txt.toLowerCase();
+    return { key, event:'', dni: txt.toUpperCase(), name:'', raw: txt, extra:{} };
+  }
+
+  function getActive(){
+    const all = ensureDefaults();
+    return { all, eventName: all.meta.activeEvent, records: all.events[all.meta.activeEvent] || [] };
+  }
+
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function render(){
+    const { all, eventName, records } = getActive();
+
+    els.eventSelect.innerHTML = '';
+    Object.keys(all.events).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      if(name === eventName) opt.selected = true;
+      els.eventSelect.appendChild(opt);
+    });
+
+    els.kpiCount.textContent = records.length;
+    els.kpiDup.textContent = all.meta.dup || 0;
+    els.kpiLast.textContent = all.meta.last ? fmt(all.meta.last) : '—';
+
+    const q = (els.search.value || '').trim().toLowerCase();
+    const filtered = q
+      ? records.filter(r => (r.dni+' '+r.name+' '+r.event+' '+r.raw).toLowerCase().includes(q))
+      : records;
+
+    els.list.innerHTML = '';
+    if(filtered.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'muted';
+      empty.style.padding = '12px 0';
+      empty.textContent = 'No hay registros (o el filtro no coincide).';
+      els.list.appendChild(empty);
+      return;
+    }
+
+    filtered.slice().sort((a,b)=> b.time.localeCompare(a.time)).forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.innerHTML = `
+        <div>
+          <strong>${escapeHtml(r.name || '(sin nombre)')}</strong>
+          <div class="muted mono">${escapeHtml(r.dni || '')}</div>
+          <div class="muted">${escapeHtml(r.event || '')}</div>
+        </div>
+        <div>
+          <span class="tag"><span class="dot" style="background:var(--ok)"></span>Entrada</span>
+          <div class="muted">${fmt(r.time)}</div>
+        </div>
+        <div class="row" style="justify-content:flex-end">
+          <button class="btn small" data-copy="${encodeURIComponent(r.raw)}">Copiar QR</button>
+          <button class="btn small bad" data-del="${encodeURIComponent(r.key)}">Borrar</button>
+        </div>
+      `;
+      els.list.appendChild(div);
+    });
+  }
+
+  function addRecord(parsed){
+    const { all, eventName, records } = getActive();
+    const exists = records.some(r => r.key === parsed.key);
+    if(exists){
+      all.meta.dup = (all.meta.dup || 0) + 1;
+      saveAll(all);
+      if(navigator.vibrate) navigator.vibrate([30,30,30]);
+      toast('Ya registrado', `${parsed.dni || ''} · ${parsed.name || parsed.raw}`);
+      render();
+      return false;
+    }
+
+    const rec = {
+      key: parsed.key,
+      dni: parsed.dni || '',
+      name: parsed.name || '',
+      event: parsed.event || '',
+      raw: parsed.raw,
+      time: nowISO(),
+      extra: parsed.extra || {},
+    };
+
+    all.events[eventName] = [...records, rec];
+    all.meta.last = rec.time;
+    saveAll(all);
+
+    if(navigator.vibrate) navigator.vibrate([60]);
+    toast('Registrado ✅', `${rec.dni} · ${rec.name} · ${fmt(rec.time)}`);
+    render();
+    return true;
+  }
+
+  function deleteRecord(key){
+    const { all, eventName, records } = getActive();
+    all.events[eventName] = records.filter(r => r.key !== key);
+    saveAll(all);
+    render();
+  }
+
+  function clearEvent(){
+    const { all, eventName } = getActive();
+    all.events[eventName] = [];
+    saveAll(all);
+    render();
+  }
+
+  function csvCell(v){
+    const s = String(v ?? '');
+    if(/[",\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function sanitize(s){
+    return String(s).toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi,'_').replace(/^_+|_+$/g,'');
+  }
+
+  function exportCSV(){
+    const { eventName, records } = getActive();
+    const header = ['event_workmode','dni','name','event_in_qr','time','raw'];
+    const rows = records
+      .slice()
+      .sort((a,b)=> a.time.localeCompare(b.time))
+      .map(r => [eventName, r.dni, r.name, r.event, r.time, r.raw].map(csvCell));
+    const csv = [header.join(','), ...rows.map(r=>r.join(','))].join('\n');
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `asistencia_${sanitize(eventName)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function shareList(){
+    const { eventName, records } = getActive();
+    const lines = records
+      .slice()
+      .sort((a,b)=> b.time.localeCompare(a.time))
+      .map(r => `- ${r.name || '(sin nombre)'} (${r.dni || '—'}) · ${r.event || ''} · ${fmt(r.time)}`);
+    const text = `Asistencia — ${eventName}\nTotal: ${records.length}\n\n${lines.join('\n')}`;
+
+    if(navigator.share){
+      try{ await navigator.share({ title:`Asistencia — ${eventName}`, text }); }catch{}
+    }else{
+      await navigator.clipboard.writeText(text);
+      toast('Copiado al portapapeles', 'Tu navegador no soporta compartir.');
+    }
+  }
+
+  function genQrPreview(){
+    const v = els.qrInput.value.trim();
+    els.qrPreview.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(v)}`;
+  }
+
+  // Scanner
+  let html5Qr = null;
+  let currentCameraId = null;
+  let cameras = [];
+  let torchOn = false;
+
+  async function startScan(){
+    setStatus('warn','Solicitando cámara…');
+    if(!html5Qr) html5Qr = new Html5Qrcode('reader');
+
+    try{
+      cameras = await Html5Qrcode.getCameras();
+      if(!cameras || cameras.length === 0) throw new Error('No se detectaron cámaras');
+      if(!currentCameraId) currentCameraId = cameras[0].id;
+
+      await html5Qr.start(
+        { deviceId: { exact: currentCameraId } },
+        { fps: 10, qrbox: { width: 260, height: 260 }, aspectRatio: 1.0, disableFlip: false },
+        (decodedText) => {
+          const parsed = parseQr(decodedText, els.qrMode.value);
+          const added = addRecord(parsed);
+          if(added) setStatus('ok','Escaneando…');
+        },
+        () => {}
+      );
+
+      els.startBtn.disabled = true;
+      els.stopBtn.disabled = false;
+      els.switchBtn.disabled = cameras.length < 2;
+      els.torchBtn.disabled = false;
+
+      setStatus('ok','Escaneando…');
+    }catch(e){
+      console.error(e);
+      setStatus('bad','No se pudo iniciar');
+      toast('Error cámara', String(e.message || e));
+    }
+  }
+
+  async function stopScan(){
+    if(!html5Qr) return;
+    try{
+      await html5Qr.stop();
+      await html5Qr.clear();
+    }catch{}
+    els.startBtn.disabled = false;
+    els.stopBtn.disabled = true;
+    els.switchBtn.disabled = true;
+    els.torchBtn.disabled = true;
+    setStatus('warn','Listo');
+  }
+
+  async function switchCamera(){
+    if(!cameras || cameras.length < 2) return;
+    const idx = cameras.findIndex(c => c.id === currentCameraId);
+    const next = cameras[(idx+1) % cameras.length];
+    currentCameraId = next.id;
+    await stopScan();
+    await startScan();
+  }
+
+  async function toggleTorch(){
+    if(!html5Qr) return;
+    try{
+      const track = html5Qr.getRunningTrack?.();
+      if(!track) throw new Error('Linterna no disponible');
+      const capabilities = track.getCapabilities ? track.getCapabilities() : {};
+      if(!capabilities.torch) throw new Error('Tu cámara no soporta linterna');
+      torchOn = !torchOn;
+      await track.applyConstraints({ advanced: [{ torch: torchOn }] });
+      toast('Linterna', torchOn ? 'Encendida' : 'Apagada');
+    }catch(e){
+      toast('Linterna', String(e.message || e));
+    }
+  }
+
+  // Events
+  function createEvent(){
+    const name = prompt('Nombre del evento (modo de trabajo local). Ej: Patrón FCS 2026 · Turno Mañana');
+    if(!name) return;
+    const all = ensureDefaults();
+    if(all.events[name]){ toast('Ya existe', name); return; }
+    all.events[name] = [];
+    all.meta.activeEvent = name;
+    saveAll(all);
+    render();
+  }
+
+  function setActiveEvent(name){
+    const all = ensureDefaults();
+    all.meta.activeEvent = name;
+    saveAll(all);
+    render();
+  }
+
+  // Bindings
+  els.newEventBtn.addEventListener('click', createEvent);
+  els.eventSelect.addEventListener('change', e => setActiveEvent(e.target.value));
+  els.search.addEventListener('input', render);
+  els.exportBtn.addEventListener('click', exportCSV);
+  els.shareBtn.addEventListener('click', shareList);
+  els.clearBtn.addEventListener('click', () => {
+    const { eventName, records } = getActive();
+    if(records.length === 0) return;
+    if(confirm(`¿Vaciar registros del evento "${eventName}"?`)) clearEvent();
+  });
+
+  els.startBtn.addEventListener('click', startScan);
+  els.stopBtn.addEventListener('click', stopScan);
+  els.switchBtn.addEventListener('click', switchCamera);
+  els.torchBtn.addEventListener('click', toggleTorch);
+
+  els.list.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    if(btn.dataset.copy){
+      const raw = decodeURIComponent(btn.dataset.copy);
+      await navigator.clipboard.writeText(raw);
+      toast('Copiado', raw);
+    }
+    if(btn.dataset.del){
+      const key = decodeURIComponent(btn.dataset.del);
+      deleteRecord(key);
+      toast('Borrado', key);
+    }
+  });
+
+  els.genQrBtn.addEventListener('click', genQrPreview);
+  genQrPreview();
+
+  ensureDefaults();
+  render();
+</script>
+</body>
+</html>
